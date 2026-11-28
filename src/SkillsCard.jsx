@@ -6,9 +6,7 @@ function SkillsCard(props){
     height : "150px",
     width : "100%",
   }
-  const line = {
-    textDecoration : "none",
-  }
+  
   const button = {
     color:"white",
     backgroundColor : "#6f2dbd"

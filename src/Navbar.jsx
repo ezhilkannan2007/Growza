@@ -4,7 +4,18 @@ function Navbar() {
   const styles = {
     color : "#6f2dbd"
   }
+  const button = {
+    color:"white",
+    backgroundColor : "#6f2dbd"
+  }
+  const loggedId = localStorage.getItem("userId");
+
   const navigate = useNavigate()
+
+  function handleLogout(){
+    localStorage.removeItem("userId");
+    navigate("/");
+  }
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-light rounded shadow m-1 mt-2">
       <div className="container-xl">
@@ -26,7 +37,8 @@ function Navbar() {
           </ul>
         </div>
         <div className="links collapse navbar-collapse justify-content-end">
-          <button className="btn btn-outline-success" onClick={()=>navigate("/")}>Login</button>
+          {!loggedId && <button className="btn btn-outline-success" onClick={()=>navigate("/")}>Login</button>}
+          {loggedId && <><span style={button} className="text-light p-2 rounded"><b><i className="bi bi-person-check"></i> {loggedId}</b></span> <button className="btn btn-outline-danger" onClick={()=>handleLogout()}>Logout</button></>}
         </div>
       </div>
     </nav>

@@ -1,16 +1,24 @@
+import { useEffect, useState } from 'react';
 import SkillsCard from './SkillsCard'
 import useFetch from './useFetch';
 
 function SkillsCardList(){
   
-  const [skills,error] = useFetch("http://localhost:3000/skills");
+  const [fetchedData,error] = useFetch("http://localhost:3000/skills");
   
+  const [skills,setSkills] = useState([]);
+  useEffect(()=>{
+    if(fetchedData){
+      setSkills(fetchedData)
+    }
+  },[fetchedData])
+
 
   function deleteCard(id){
     const newskillsList = skills.filter((skill)=>skill.id!=id);
     setSkills(newskillsList);
   }
-  if(!skills){
+  if(!skills || error){
     return (
     {error} && <>
     <div className="d-flex justify-content-center">

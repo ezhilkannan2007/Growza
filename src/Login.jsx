@@ -32,6 +32,7 @@ function Login() {
 
     const matcheduser = users.find((user)=>{return(user.id==String(Id) && user.password == String(pwd1))})
     if(matcheduser){
+      localStorage.setItem("userId",String(matcheduser.id));
       console.log("Passwords matched")
       navigate('/home')
     }
