@@ -1,5 +1,5 @@
+import axios from "axios";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 function SkillsCard(props){
 
@@ -26,34 +26,24 @@ function SkillsCard(props){
     }
   }
 
-  function addToCart(){
+  const addCart = async ()=>{
+    const oldData = await axios.get("http://localhost:4000/cart")
 
-    const currUser = localStorage.getItem("userId");
-    const user = `cart_${currUser}`; //if 101 means cart_101
-    const cartitems = JSON.parse(localStorage.getItem(user)) || [];
-
-    let alreadyfound = cartitems.find((item)=>{
-      if(String(item.id)==String(props.id)){
-        console.log("cart item already found");
-        alert("Course already in cart!")
-        return true;}
-      else{
-        alert("Course added to cart!")
-        console.log("cart item not found");
-        return false ; 
+    const items = oldData.data.some((item)=>String(item.userid)==String(props.userid)&&String(item.courseid)== String(props.id))
+    
+    if(!items){
+      axios.post("http://localhost:4000/cart",{
+      "userid":props.userid,
+      "courseid" : props.id,
+      "title":props.title,
+      "price":props.price,
+      "image":props.image})
+    .then(alert("added"))
+    .catch(err => {console.log("Error Occured "+err)})
       }
-    })
-
-    if(!alreadyfound){
-      const newItem = {
-      id : props.id,
-      title:props.title,
-      price:props.price,
-      image:props.image
-    }
-      cartitems.push(newItem);
-      localStorage.setItem(user,JSON.stringify(cartitems));
-    }
+      else{
+        alert("already added to cart")
+      }
   }
 
   return(
@@ -67,7 +57,7 @@ function SkillsCard(props){
                 <div className="d-flex justify-content-between overflow-x-auto">
                   <h6 className="fw-bold text-start pt-2">{props.price}</h6>
                   <a href="#" style={button} onClick={()=>reduceRemain(props.title)} className="btn btn-sm mx-1"><i className="bi bi-cart3"></i> Register</a>
-                  <button className="btn btn-sm btn-success rounded m-1" onClick={addToCart}>cart</button>
+                  <button className="btn btn-sm btn-success rounded m-1" onClick={addCart}>cart</button>
                   <button className="btn btn-sm btn-danger rounded m-1" onClick = {()=>props.deleteCard(props.id)}><i className="bi bi-x"></i></button>
                 </div>
               </div>

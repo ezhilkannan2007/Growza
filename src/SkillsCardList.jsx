@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import SkillsCard from './SkillsCard'
 import useFetch from './useFetch';
+import { useParams } from 'react-router-dom';
 
 function SkillsCardList(){
   
   const [fetchedData,error] = useFetch("http://localhost:3000/skills");
   
   const [skills,setSkills] = useState([]);
-  const [cart,setCart] = useState(null);
+  const {userid} = useParams();
 
   useEffect(()=>{
     if(fetchedData){
@@ -32,7 +33,7 @@ function SkillsCardList(){
     </>
     );
   }
-  const skillsList = skills.map((skill)=>(<SkillsCard key= {skill.id} id= {skill.id} image={skill.image} title={skill.title} desc={skill.desc} price={skill.price} deleteCard={deleteCard}></SkillsCard>))
+  const skillsList = skills.map((skill)=>(<SkillsCard key= {skill.id} userid={userid} id= {skill.id} image={skill.image} title={skill.title} desc={skill.desc} price={skill.price} deleteCard={deleteCard}></SkillsCard>))
   
   return (
     <>

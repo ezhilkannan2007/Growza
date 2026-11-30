@@ -34,7 +34,7 @@ function Login() {
     if (matcheduser) {
       localStorage.setItem("userId",String(matcheduser.id));
       console.log("Passwords matched")
-      navigate('/home')
+      navigate(`/home/${matcheduser.id}`)
     }
     else {
       console.log(users)

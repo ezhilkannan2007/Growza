@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
@@ -8,7 +9,8 @@ function Navbar() {
     color:"white",
     backgroundColor : "#6f2dbd"
   }
-  const loggedId = localStorage.getItem("userId");
+
+  const userid = localStorage.getItem("userId");
 
   const navigate = useNavigate()
 
@@ -26,22 +28,22 @@ function Navbar() {
         <div id="links" className="text links collapse navbar-collapse justify-content-end">
           <ul className="navbar-nav">
             <li className="nav-item">
-              <Link className="text nav-link" to={"/home"}>Home</Link>
+              <Link className="text nav-link" to={`/home/${userid}`}>Home</Link>
             </li>
             <li className="nav-item">
-              <a className="text nav-link" href="#">Explore</a>
+              <Link className="text nav-link" to={"/explore"}>Explore</Link>
             </li>
             <li className="nav-item">
               <a className="text nav-link" href="#">My Learning</a>
             </li>
             <li className="nav-item">
-              <Link className="text nav-link" to={"/cart"}><i class="bi bi-bag-check"></i> Cart</Link>
+              <Link className="text nav-link" to={`/cart/${userid}`}><i className="bi bi-bag-check"></i> Cart</Link>
             </li>
           </ul>
         </div>
         <div className="links collapse navbar-collapse justify-content-end">
-          {!loggedId && <button className="btn btn-outline-success" onClick={()=>navigate("/")}>Login</button>}
-          {loggedId && <><span style={button} className="text-light p-2 rounded"><b><i className="bi bi-person-check"></i> {loggedId}</b></span> <button className="btn btn-outline-danger" onClick={()=>handleLogout()}>Logout</button></>}
+          {!userid && <button className="btn btn-outline-success" onClick={()=>navigate("/")}>Login</button>}
+          {userid && <><span style={button} className="text-light p-2 rounded-circle"><b><i className="bi bi-person-check"></i> {userid}</b></span> <button className="btn btn-outline-danger" onClick={()=>handleLogout()}>Logout</button></>}
         </div>
       </div>
     </nav>

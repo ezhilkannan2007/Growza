@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import hero from './assets/hero.jpg'
 function GrowzaHero(){
   return(
@@ -33,7 +34,7 @@ function GrowzaHero(){
             </div>
             <div className="col-6 text-end">
               <br></br>
-                <a href="" className="text text-end">View All courses<i className="bi bi-arrow-right-short"></i></a>
+                <Link to={"/explore"} className="text text-end">View All courses<i className="bi bi-arrow-right-short"></i></Link>
             </div>
         
           </div>
