@@ -7,6 +7,8 @@ function SkillsCardList(){
   const [fetchedData,error] = useFetch("http://localhost:3000/skills");
   
   const [skills,setSkills] = useState([]);
+  const [cart,setCart] = useState(null);
+
   useEffect(()=>{
     if(fetchedData){
       setSkills(fetchedData)
@@ -18,6 +20,7 @@ function SkillsCardList(){
     const newskillsList = skills.filter((skill)=>skill.id!=id);
     setSkills(newskillsList);
   }
+
   if(!skills || error){
     return (
     {error} && <>

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
   const styles = {
@@ -26,13 +26,16 @@ function Navbar() {
         <div id="links" className="text links collapse navbar-collapse justify-content-end">
           <ul className="navbar-nav">
             <li className="nav-item">
-              <a className="text nav-link" href="#">Home</a>
+              <Link className="text nav-link" to={"/home"}>Home</Link>
             </li>
             <li className="nav-item">
               <a className="text nav-link" href="#">Explore</a>
             </li>
             <li className="nav-item">
               <a className="text nav-link" href="#">My Learning</a>
+            </li>
+            <li className="nav-item">
+              <Link className="text nav-link" to={"/cart"}><i class="bi bi-bag-check"></i> Cart</Link>
             </li>
           </ul>
         </div>
