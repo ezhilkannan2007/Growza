@@ -1,7 +1,7 @@
 import Login from './Login.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App.jsx'
-import Cart from './Cart.jsx';
+import Cart from './CartTemp.jsx';
 import Explore from './Explore.jsx';
 
 const router = createBrowserRouter([
