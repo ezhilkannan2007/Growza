@@ -21,7 +21,7 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-light rounded shadow m-1 mt-2">
       <div className="container-xl">
-        <a href="#" className="text-dark navbar-brand"><b><i style={styles} className="bi bi-mortarboard-fill"></i> Grow<span style={styles}>za</span></b></a>
+        <Link to={`/home/${userid}`} className="text-dark navbar-brand"><b><i style={styles} className="bi bi-mortarboard-fill"></i> Grow<span style={styles}>za</span></b></Link>
 
         <button className="navbar-toggler " data-bs-target=".links" data-bs-toggle="collapse"><span className="navbar-toggler-icon"></span></button>
         
@@ -34,7 +34,7 @@ function Navbar() {
               <Link className="text nav-link" to={"/explore"}>Explore</Link>
             </li>
             <li className="nav-item">
-              <a className="text nav-link" href="#">My Learning</a>
+              <Link className="text nav-link" to={"/mylearning"}>My Learning</Link>
             </li>
             <li className="nav-item">
               <Link className="text nav-link" to={`/cart/${userid}`}><i className="bi bi-bag-check"></i> Cart</Link>
@@ -43,7 +43,9 @@ function Navbar() {
         </div>
         <div className="links collapse navbar-collapse justify-content-end">
           {!userid && <button className="btn btn-outline-success" onClick={()=>navigate("/")}>Login</button>}
-          {userid && <><span style={button} className="text-light p-2 rounded-circle"><b><i className="bi bi-person-check"></i> {userid}</b></span> <button className="btn btn-outline-danger" onClick={()=>handleLogout()}>Logout</button></>}
+          {userid && <div className="d-inline-flex align-items-center gap-2"><span style={button} className="d-inline-flex align-items-center gap-2 text-light px-3 py-1 rounded-pill shadow-sm"><i className="bi bi-person-circle fs-5"></i><span className="fw-semibold">{userid}</span></span><button className="btn btn-outline-danger" onClick={()=>handleLogout()}>Logout</button></div>}
+
+          
         </div>
       </div>
     </nav>

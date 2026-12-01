@@ -22,9 +22,9 @@ function SkillsCardList(){
     setSkills(newskillsList);
   }
 
-  if(!skills || error){
+  if(!fetchedData || error){
     return (
-    {error} && <>
+    <>
     <div className="d-flex justify-content-center">
       <div className="d-flex spinner-border text-dark text-center justify-content-center" role="status">
         <span className="visually-hidden text-center">Loading...{console.log(error)}</span>

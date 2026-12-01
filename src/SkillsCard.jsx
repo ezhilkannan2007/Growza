@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function SkillsCard(props){
 
@@ -14,6 +15,7 @@ function SkillsCard(props){
   }
 
   const [remaining , setRemaining] = useState(5);
+  const navigate = useNavigate();
 
   function reduceRemain(title){
     if (remaining>0){
@@ -48,21 +50,48 @@ function SkillsCard(props){
 
   return(
     
-      <div className=" col-6 col-md-3 flex-shrink-0">
-            <div className="card p-1">
-              <img src={props.image} style={styles} alt="react course" className="card-img-top rounded"/>
-              <div className="card-body">
-                <h6 className="card-title text-start">{props.title}</h6>
-                <p className="card-text text-start text-danger pb-1"><i className="bi bi-clock-history"></i> only {remaining} left</p>
-                <div className="d-flex justify-content-between overflow-x-auto">
-                  <h6 className="fw-bold text-start pt-2">{props.price}</h6>
-                  <a href="#" style={button} onClick={()=>reduceRemain(props.title)} className="btn btn-sm mx-1"><i className="bi bi-cart3"></i> Register</a>
-                  <button className="btn btn-sm btn-success rounded m-1" onClick={addCart}>cart</button>
-                  <button className="btn btn-sm btn-danger rounded m-1" onClick = {()=>props.deleteCard(props.id)}><i className="bi bi-x"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="col-6 col-md-4 col-lg-3 mb-3">
+  <div className="card h-100 shadow-sm p-1 p-sm-2">
+    <img
+      src={props.image}
+      style={styles}
+      alt={props.title || "react course"}
+      className="card-img-top rounded"
+    />
+    <div className="card-body d-flex flex-column p-2">
+      <h6 className="card-title text-start fw-semibold mb-1">{props.title}</h6>
+      <p className="card-text text-start text-danger small mb-2">
+        <i className="bi bi-clock-history me-1"></i>only {remaining} left
+      </p>
+
+      {/* Price & Action Buttons */}
+      <div className="mt-auto pt-2 border-top">
+        <div className="d-flex justify-content-between align-items-center mb-2">
+          <h6 className="fw-bold mb-0">{props.price}</h6>
+        </div>
+
+        <div className="d-flex flex-column flex-sm-row gap-1 gap-sm-2">
+          <button
+            type="button"
+            style={button}
+            onClick={() => navigate(`/register/${props.userid}/${props.id}`)}
+            className="btn btn-sm flex-grow-1"
+          >
+            <i className="bi bi-cart3 me-1"></i>Register
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm btn-success rounded"
+            onClick={addCart}
+          >
+            Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 
     

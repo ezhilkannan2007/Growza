@@ -3,6 +3,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App.jsx'
 import Cart from './CartTemp.jsx';
 import Explore from './Explore.jsx';
+import Register from './Register.jsx';
+import Mylearning from './Mylearning.jsx';
 
 const router = createBrowserRouter([
     {
@@ -20,6 +22,14 @@ const router = createBrowserRouter([
     {
       path:"/explore",
       element : <Explore />
+    },
+    {
+      path :"/register/:userid/:courseid",
+      element : <Register />
+    },
+    {
+      path:"/mylearning",
+      element:<Mylearning />
     }
   ]);
   

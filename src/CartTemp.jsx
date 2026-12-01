@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import axios from "axios"
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
   const {userid} = useParams();
-
+  const navigate = useNavigate();
   useEffect(() => {
     axios.get(`http://localhost:4000/cart`)
     .then((data)=>setCartItems(data.data))
@@ -18,7 +18,7 @@ function Cart() {
     
     console.log("Courseid" +id)
     axios.delete(`http://localhost:4000/cart/${id}`)
-    .then(alert("removed from cart"))
+    .then(data=>console.log(data))
     .catch(err => "An error occured "+err)
   }
 
@@ -43,15 +43,14 @@ function Cart() {
                 <p className="text-muted mb-0">{item.price}</p>
               </div>
               <div>
-                <a href="#" className="btn btn-sm mx-1"><i className="bi bi-cart3"></i> Register</a>
+                <a onClick={()=>navigate(`/register/${userid}/${item.courseid}`)} className="btn btn-sm mx-1"><i className="bi bi-cart3"></i> Register</a>
               </div>
               <div>
                 <button className="btn btn-sm btn-danger px-3" onClick={()=>removeItems(item.id)}>remove</button>
               </div>
             </div>
           </div >}
-          </div>
-            
+          </div>            
           ))}
 
       </div >

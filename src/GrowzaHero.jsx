@@ -34,7 +34,7 @@ function GrowzaHero(){
             </div>
             <div className="col-6 text-end">
               <br></br>
-                <Link to={"/explore"} className="text text-end">View All courses<i className="bi bi-arrow-right-short"></i></Link>
+                <Link to={"/explore"} style={{textDecoration:"none"}}className="text text-end">View All courses<i className="bi bi-arrow-right-short"></i></Link>
             </div>
         
           </div>

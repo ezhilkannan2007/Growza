@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Navbar from "./Navbar";
+import { useNavigate } from "react-router-dom";
 
 function Explore() {
   const [skills, setSkills] = useState([]);
@@ -8,7 +9,7 @@ function Explore() {
   const [loading, setLoading] = useState(true);
 
   const loggedId = localStorage.getItem("userId");
-
+  const navigate = useNavigate();
   const brandStyle = {
     backgroundColor: "#6f2dbd",
     color: "white",
@@ -180,7 +181,7 @@ function Explore() {
                         <button
                           style={brandStyle}
                           className="btn btn-sm"
-                          onClick={() => alert(`Enrolled in ${item.title}!`)}
+                          onClick={() => {navigate(`/register/${loggedId}/${item.id}`)}}
                         >
                           Register
                         </button>
